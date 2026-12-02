@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Panel Admin — Ngiler Nusantara</title>
+<style>
+:root{color-scheme:light;--t:#b85042;--ink:#1a1714;--bg:#f0ebe3}
+*{box-sizing:border-box}
+body{font-family:system-ui,sans-serif;background:var(--bg);color:var(--ink);margin:0;padding:1.25rem}
+h1{color:var(--t);font-size:1.5rem}
+.grid{display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));margin:1rem 0}
+.card{background:#fff;border-radius:12px;padding:1rem;border:1px solid #e0d8ce}
+.card strong{font-size:1.75rem;display:block;color:var(--t)}
+table{width:100%;border-collapse:collapse;font-size:.85rem;background:#fff;border-radius:12px;overflow:hidden;margin:.75rem 0}
+th,td{padding:.5rem .65rem;text-align:left;border-bottom:1px solid #eee;vertical-align:top}
+th{background:#faf6f0}
+input,button{font:inherit;padding:.5rem .9rem;border-radius:8px;border:1px solid #ccc;margin:.25rem .25rem .25rem 0}
+button{background:var(--t);color:#fff;border:none;cursor:pointer}
+.btn-sm{font-size:.75rem;padding:.25rem .5rem}
+.btn-ok{background:#2e7d32}.btn-no{background:#888}
+#login{max-width:320px;margin:3rem auto;background:#fff;padding:1.5rem;border-radius:12px}
+.hidden{display:none}
+.badge{font-size:.75rem;background:#eee;padding:.15rem .45rem;border-radius:6px}
+.st-pending{color:#e65100;font-weight:600}.st-approved{color:#2e7d32;font-weight:600}.st-rejected{color:#999}
+</style>
+</head>
+<body>
+<div id="login">
+<h1>Masuk admin</h1>
+<p style="font-size:.9rem;color:#555">Masukkan kata sandi admin yang Anda tulis di file <code>.env</code> (baris ADMIN_PASSWORD).</p>
+<input type="password" id="pwd" placeholder="Kata sandi"/>
+<button type="button" id="loginBtn">Masuk</button>
+<p id="loginErr" style="color:#c00;font-size:.9rem"></p>
+</div>
+<div id="dash" class="hidden">
+<h1>Ngiler Nusantara — halaman pemilik</h1>
+<p><span id="mtBadge" class="badge"></span> <button type="button" id="logout">Keluar</button> <a href="/api/admin/export/waitlist.csv" id="export">Unduh daftar email (CSV)</a> · <a href="/penjual.html" target="_blank">Buka halaman daftar warung</a></p>
+<div class="grid">
+<div class="card"><span>Orang minta dikabari</span><strong id="sWait">0</strong></div>
+<div class="card"><span>Warung tayang</span><strong id="sSellOk">0</strong></div>
+<div class="card"><span>Warung menunggu persetujuan</span><strong id="sSellP">0</strong></div>
+<div class="card"><span>Halaman dibuka</span><strong id="sViews">0</strong></div>
+<div class="card"><span>Langganan sudah dibayar</span><strong id="sPaid">0</strong></div>
+<div class="card"><span>Pendapatan (Rp)</span><strong id="sRev">0</strong></div>
+</div>
+<h2 style="font-size:1.1rem">Kelola warung</h2>
+<p style="font-size:.9rem;color:#555">Tekan Setujui supaya warung tampil di halaman publik. Tekan Tolak kalau datanya belum benar.</p>
+<table id="tSell"><thead><tr><th>Nama warung</th><th>Kota</th><th>Makanan</th><th>WhatsApp</th><th>Status</th><th>Tindakan</th></tr></thead><tbody></tbody></table>
+<h2 style="font-size:1.1rem">Orang yang minta dikabari</h2>
+<table id="tWait"><thead><tr><th>Email</th><th>Kota</th><th>Kapan</th></tr></thead><tbody></tbody></table>
+<h2 style="font-size:1.1rem">Pembayaran terakhir</h2>
+<table id="tPay"><thead><tr><th>Nomor pesanan</th><th>Email</th><th>Jumlah (Rp)</th><th>Status</th><th>Kapan</th></tr></thead><tbody></tbody></table>
+</div>
+<script>
+function setStatus(id, status){
+  fetch('/api/admin/sellers/'+id+'/status',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({status:status})})
+  .then(function(r){return r.json();}).then(function(){load();});
+}
+function fillTable(id,rows,fn){var tb=document.querySelector('#'+id+' tbody');tb.innerHTML='';rows.forEach(function(r){var tr=document.createElement('tr');fn(r).forEach(function(c){var td=document.createElement('td');if(c&&c.nodeType===1)td.appendChild(c);else td.textContent=c;tr.appendChild(td);});tb.appendChild(tr);});}
+function load(){
+  fetch('/api/admin/stats').then(function(r){if(r.status===401)throw 0;return r.json();}).then(function(d){
+    document.getElementById('login').classList.add('hidden');
+    document.getElementById('dash').classList.remove('hidden');
+    document.getElementById('sWait').textContent=d.waitlist;
+    document.getElementById('sSellOk').textContent=d.sellersApproved;
+    document.getElementById('sSellP').textContent=d.sellersPending;
+    document.getElementById('sViews').textContent=d.views;
+    document.getElementById('sPaid').textContent=d.paidCount;
+    document.getElementById('sRev').textContent=d.revenue.toLocaleString('id-ID');
+    document.getElementById('mtBadge').textContent=d.midtransEnabled?'Midtrans aktif':'Midtrans demo';
+    fillTable('tWait',d.recentWait,function(x){return [x.email,x.kota,x.created_at];});
+    fillTable('tPay',d.recentPay,function(x){return [x.order_id,x.email,x.amount,x.status,x.created_at];});
+    fillTable('tSell',d.recentSellers||[],function(s){
+      var st=s.status||'pending';
+      var cls=st==='approved'?'st-approved':(st==='rejected'?'st-rejected':'st-pending');
+      var box=document.createElement('span');
+      var b1=document.createElement('button');b1.className='btn-sm btn-ok';b1.textContent='Setujui';b1.onclick=function(){setStatus(s.id,'approved');};
+      var b2=document.createElement('button');b2.className='btn-sm btn-no';b2.textContent='Tolak';b2.onclick=function(){setStatus(s.id,'rejected');};
+      box.appendChild(b1);box.appendChild(b2);
+      return [s.nama_usaha,s.kota,s.jenis_menu,s.whatsapp,st,box];
+    });
+  }).catch(function(){document.getElementById('login').classList.remove('hidden');document.getElementById('dash').classList.add('hidden');});
+}
+document.getElementById('loginBtn').onclick=function(){
+  fetch('/api/admin/login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({password:document.getElementById('pwd').value})})
+  .then(function(r){return r.json().then(function(j){return {ok:r.ok,j:j};});})
+  .then(function(x){if(x.ok)load();else document.getElementById('loginErr').textContent=x.j.error||'Gagal';});
+};
+document.getElementById('logout').onclick=function(){fetch('/api/admin/logout',{method:'POST'}).then(load);};
+load();
+setInterval(load,30000);
+</script>
+</body>
+</html>

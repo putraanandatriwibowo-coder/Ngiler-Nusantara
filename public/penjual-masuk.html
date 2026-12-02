@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Masuk pemilik warung — Ngiler Nusantara</title>
+<style>
+:root{color-scheme:light;--t:#b85042;--ink:#1a1714;--bg:#faf8f4}
+body{font-family:system-ui,sans-serif;background:var(--bg);color:var(--ink);margin:0;padding:2rem 1.25rem;max-width:420px}
+h1{color:var(--t);font-size:1.55rem}
+label{display:block;margin:.75rem 0 .25rem;font-weight:600;font-size:.9rem}
+input{width:100%;padding:.65rem .85rem;border:1px solid #ddd;border-radius:10px;font:inherit;box-sizing:border-box}
+button{margin-top:1.25rem;width:100%;padding:.75rem;background:var(--t);color:#fff;border:none;border-radius:999px;font-weight:700;cursor:pointer;font-size:1rem}
+.msg{margin-top:1rem;padding:.85rem;border-radius:10px;display:none;font-size:.95rem}
+.msg.err{background:#ffebee;display:block}
+a{color:var(--t)}
+</style>
+</head>
+<body>
+<p><a href="/">← Beranda</a> · <a href="/penjual-daftar.html">Belum punya akun? Daftar</a></p>
+<h1>Masuk sebagai pemilik warung</h1>
+<p style="color:#555;font-size:.95rem">Gunakan email dan kata sandi yang Anda buat saat mendaftar.</p>
+<form id="form">
+<label for="email">Email</label>
+<input id="email" name="email" type="email" required autocomplete="username"/>
+<label for="password">Kata sandi</label>
+<input id="password" name="password" type="password" required autocomplete="current-password"/>
+<button type="submit">Masuk</button>
+</form>
+<div id="msg" class="msg"></div>
+<script>
+var form=document.getElementById('form');
+var msg=document.getElementById('msg');
+form.onsubmit=function(e){
+  e.preventDefault();
+  msg.className='msg';
+  var body={email:form.email.value.trim(),password:form.password.value};
+  fetch('/api/sellers/login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)})
+  .then(function(r){return r.json().then(function(j){return {ok:r.ok,j:j};});})
+  .then(function(x){
+    if(x.ok)location.href='/penjual-panel.html';
+    else{msg.textContent=x.j.error||'Gagal masuk';msg.className='msg err';}
+  }).catch(function(){msg.textContent='Server tidak aktif.';msg.className='msg err';});
+};
+fetch('/api/track',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({path:'/penjual-masuk.html'})});
+</script>
+</body>
+</html>

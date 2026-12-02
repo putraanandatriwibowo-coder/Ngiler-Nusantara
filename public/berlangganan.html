@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Paket berlangganan — Ngiler Nusantara</title>
+<style>
+:root{color-scheme:light;--t:#b85042;--ink:#1a1714;--bg:#faf8f4}
+body{font-family:system-ui,sans-serif;background:var(--bg);color:var(--ink);margin:0;padding:2rem 1.25rem;max-width:520px;line-height:1.55}
+h1{font-size:1.65rem;color:var(--t)}
+a{color:var(--t)}
+.box{background:#fff;border:1px solid #e5dfd6;border-radius:12px;padding:1.1rem 1.15rem;margin:1.25rem 0}
+</style>
+</head>
+<body>
+<p><a href="/">← Beranda</a> · <a href="/penjual.html">Lihat daftar warung</a></p>
+<h1>Paket berlangganan (belum dibuka)</h1>
+<p>Saat ini seluruh isi situs <strong>gratis</strong>: melihat daftar warung, mendaftarkan warung, dan menghubungi lewat WhatsApp.</p>
+<div class="box">
+<p style="margin:0">Paket berbayar (misalnya peta tanpa internet atau simpan favorit) akan dibuka hanya setelah:</p>
+<ul style="margin:.75rem 0 0 1.1rem">
+<li>fitur tersebut benar-benar siap di server online;</li>
+<li>situs sudah di-hosting dan bisa dibuka dari HP orang banyak;</li>
+<li>pembayaran QRIS atau e-wallet sudah aktif dan diuji.</li>
+</ul>
+</div>
+<p>Ingin kabar saat paket berbayar dibuka? Isi daftar tunggu di <a href="/#daftar">beranda</a>.</p>
+<script>fetch('/api/track',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({path:'/berlangganan.html'})}).catch(function(){});</script>
+</body>
+</html>

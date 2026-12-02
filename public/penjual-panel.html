@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Kelola warung saya — Ngiler Nusantara</title>
+<style>
+:root{color-scheme:light;--t:#b85042;--ink:#1a1714;--bg:#faf8f4}
+body{font-family:system-ui,sans-serif;background:var(--bg);color:var(--ink);margin:0;padding:1.5rem 1.25rem;max-width:580px}
+h1{color:var(--t);font-size:1.45rem}
+.status{display:inline-block;padding:.35rem .75rem;border-radius:999px;font-size:.85rem;font-weight:600;margin:.5rem 0 1rem}
+.status.pending{background:#fff3cd;color:#7a5d00}
+.status.approved{background:#e8f5e9;color:#2e6b32}
+.status.rejected{background:#ffebee;color:#8b1c1c}
+label{display:block;margin:.75rem 0 .25rem;font-weight:600;font-size:.9rem}
+input,textarea{width:100%;padding:.65rem .85rem;border:1px solid #ddd;border-radius:10px;font:inherit;box-sizing:border-box}
+textarea{min-height:80px;resize:vertical}
+.row{display:flex;gap:.5rem;flex-wrap:wrap;margin-top:1rem}
+button,.linkbtn{font:inherit;padding:.6rem 1.1rem;border-radius:999px;border:none;cursor:pointer;font-weight:700}
+button[type=submit]{background:var(--t);color:#fff;flex:1}
+.linkbtn{background:#fff;border:1px solid #ccc;color:var(--ink)}
+.msg{margin-top:1rem;padding:.85rem;border-radius:10px;display:none;font-size:.95rem}
+.msg.ok{background:#e8f5e9;display:block}.msg.err{background:#ffebee;display:block}
+a{color:var(--t)}
+.hidden{display:none}
+</style>
+</head>
+<body>
+<p><a href="/">← Beranda</a> · <a href="/penjual.html">Lihat daftar publik</a></p>
+<h1>Kelola profil warung</h1>
+<div id="load" style="color:#666">Memuat…</div>
+<div id="panel" class="hidden">
+<p id="em" style="font-size:.9rem;color:#555"></p>
+<span id="st" class="status"></span>
+<p style="font-size:.88rem;color:#555">Jika Anda mengubah data penting, profil akan ditinjau ulang admin sebelum tampil lagi di daftar publik.</p>
+<form id="form">
+<label>Nama warung</label><input name="nama_usaha" required maxlength="120"/>
+<label>Nama pemilik</label><input name="nama_pemilik" maxlength="80"/>
+<label>Kota</label><input name="kota" required maxlength="80"/>
+<label>Makanan yang dijual</label><input name="jenis_menu" required maxlength="200"/>
+<label>Kisaran harga</label><input name="harga_kisaran" maxlength="80"/>
+<label>Jam buka</label><input name="jam_jual" maxlength="80"/>
+<label>Tempat berjualan</label><input name="lokasi" required maxlength="200"/>
+<label>Cerita singkat</label><textarea name="deskripsi" maxlength="600"></textarea>
+<label>WhatsApp (angka saja)</label><input name="whatsapp" required inputmode="numeric"/>
+<div class="row">
+<button type="submit">Simpan perubahan</button>
+<button type="button" class="linkbtn" id="logout">Keluar</button>
+</div>
+</form>
+</div>
+<div id="msg" class="msg"></div>
+<script>
+var panel=document.getElementById('panel');
+var load=document.getElementById('load');
+var form=document.getElementById('form');
+var msg=document.getElementById('msg');
+var st=document.getElementById('st');
+var em=document.getElementById('em');
+function statusLabel(s){
+  if(s==='approved')return {t:'Sudah tayang di daftar publik',c:'approved'};
+  if(s==='rejected')return {t:'Belum disetujui',c:'rejected'};
+  return {t:'Menunggu pemeriksaan admin',c:'pending'};
+}
+fetch('/api/sellers/me').then(function(r){
+  if(!r.ok){location.href='/penjual-masuk.html';return null;}
+  return r.json();
+}).then(function(data){
+  if(!data)return;
+  load.className='hidden';
+  panel.classList.remove('hidden');
+  em.textContent='Masuk sebagai: '+data.email;
+  var sl=statusLabel(data.seller.status);
+  st.textContent=sl.t;st.className='status '+sl.c;
+  Object.keys(data.seller).forEach(function(k){
+    var el=form.elements[k];
+    if(el&&data.seller[k]!=null)el.value=data.seller[k];
+  });
+}).catch(function(){location.href='/penjual-masuk.html';});
+form.onsubmit=function(e){
+  e.preventDefault();msg.className='msg';
+  var body={};new FormData(form).forEach(function(v,k){body[k]=v;});
+  fetch('/api/sellers/me',{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)})
+  .then(function(r){return r.json().then(function(j){return {ok:r.ok,j:j};});})
+  .then(function(x){
+    if(x.ok){
+      msg.textContent=x.j.message||'Tersimpan.';msg.className='msg ok';
+      var sl=statusLabel('pending');st.textContent=sl.t;st.className='status '+sl.c;
+    } else {msg.textContent=x.j.error||'Gagal';msg.className='msg err';}
+  }).catch(function(){msg.textContent='Koneksi gagal.';msg.className='msg err';});
+};
+document.getElementById('logout').onclick=function(){
+  fetch('/api/sellers/logout',{method:'POST',headers:{'Content-Type':'application/json'},body:'{}'})
+  .then(function(){location.href='/penjual-masuk.html';});
+};
+</script>
+</body>
+</html>

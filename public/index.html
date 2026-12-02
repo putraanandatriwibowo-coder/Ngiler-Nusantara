@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="description" content="Ngiler Nusantara mendokumentasikan kuliner pinggiran Nusantara: jajanan pasar, warung kampus, dan masakan adat yang jarang tercatat." />
+<title>Ngiler Nusantara — Arsip Kuliner Pinggiran Nusantara</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Karla:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+:root{color-scheme:light;--t:#b85042;--td:#7a3329;--s:#5a7d61;--sand:#f0ebe3;--cream:#faf8f4;--ink:#1a1714;--mu:#5a534c;--gold:#b8941f;--card:#fff;--ln:#e3dbd1;--r:14px;--sh:0 14px 45px rgba(26,23,20,.09)}
+*{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth}
+body{font-family:Karla,system-ui,sans-serif;font-size:17px;line-height:1.65;color:var(--ink);background:var(--cream)}
+h1,h2,h3,.logo{font-family:Fraunces,Georgia,serif;font-weight:600;line-height:1.22}
+a{color:var(--td)}.wrap{max-width:1080px;margin:0 auto;padding:0 1.25rem}
+header.site{position:sticky;top:0;z-index:40;background:rgba(250,248,244,.93);backdrop-filter:blur(8px);border-bottom:1px solid var(--ln)}
+.nav-inner{display:flex;align-items:center;justify-content:space-between;padding:.85rem 0;flex-wrap:wrap;gap:.75rem}
+.logo{font-size:1.3rem;color:var(--ink);text-decoration:none}.logo em{font-style:normal;color:var(--t)}
+nav ul{list-style:none;display:flex;flex-wrap:wrap;gap:.25rem 1rem}nav a{color:var(--mu);text-decoration:none;font-size:.9rem;font-weight:600}nav a:hover{color:var(--t)}
+.btn{display:inline-block;font-weight:700;font-size:.92rem;padding:.6rem 1.2rem;border-radius:999px;border:none;cursor:pointer;text-decoration:none}
+.btn-p{background:var(--t);color:#fff}.btn-p:hover{background:var(--td);color:#fff}
+.btn-g{background:transparent;color:var(--ink);border:1.5px solid var(--ln)}.btn-g:hover{border-color:var(--t);color:var(--t)}
+section{padding:3.25rem 0}section.alt{background:var(--sand)}
+.sec-head{max-width:40rem;margin-bottom:2rem}
+.sec-head h2{font-size:clamp(1.65rem,3.5vw,2.15rem);margin-bottom:.5rem}
+.sec-head p{color:var(--mu)}
+.kicker{font-size:.78rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--s);margin-bottom:.4rem}
+.hero{padding:3.2rem 0 3.8rem;background:radial-gradient(ellipse 70% 55% at 95% 15%,rgba(184,80,66,.11),transparent),radial-gradient(ellipse 45% 40% at 5% 85%,rgba(90,125,97,.14),transparent),var(--sand)}
+.hero-grid{display:grid;gap:2rem;align-items:center}@media(min-width:860px){.hero-grid{grid-template-columns:1.1fr .9fr}}
+.hero h1{font-size:clamp(2rem,5vw,2.85rem);margin-bottom:.9rem}
+.lead{font-size:1.08rem;color:var(--mu);margin-bottom:1.25rem}
+.pill-row{display:flex;flex-wrap:wrap;gap:.45rem;margin-bottom:1.4rem}
+.pill{background:var(--card);border:1px solid var(--ln);padding:.35rem .75rem;border-radius:999px;font-size:.82rem;font-weight:600;color:var(--mu)}
+.hero-card{background:var(--card);border-radius:var(--r);padding:1.35rem;box-shadow:var(--sh);border:1px solid var(--ln)}
+.hero-card h3{font-size:1.05rem;margin-bottom:.65rem;color:var(--t)}
+.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:.75rem;margin-top:1rem}
+.stat{background:var(--cream);border-radius:10px;padding:.85rem;text-align:center}
+.stat strong{display:block;font-family:Fraunces,serif;font-size:1.5rem;color:var(--t)}.stat span{font-size:.78rem;color:var(--mu)}
+.grid-3{display:grid;gap:1.1rem}@media(min-width:700px){.grid-3{grid-template-columns:repeat(3,1fr)}}
+.card{background:var(--card);border:1px solid var(--ln);border-radius:var(--r);padding:1.25rem 1.35rem;box-shadow:0 4px 18px rgba(26,23,20,.04)}
+.card h3{font-size:1.12rem;margin:.35rem 0 .5rem}.card p{color:var(--mu);font-size:.95rem}
+.ico{width:2.4rem;height:2.4rem;border-radius:10px;background:rgba(184,80,66,.12);display:flex;align-items:center;justify-content:center;font-size:1.1rem}
+.steps{counter-reset:stp}
+.step{display:flex;gap:1rem;margin-bottom:1.35rem;align-items:flex-start}
+.step::before{counter-increment:stp;content:counter(stp);flex:0 0 2rem;height:2rem;background:var(--t);color:#fff;border-radius:8px;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:.9rem}
+.compare{display:grid;gap:1rem}@media(min-width:760px){.compare{grid-template-columns:1fr 1fr}}
+.compare .yes{border-color:rgba(90,125,97,.35);background:rgba(90,125,97,.06)}
+.compare .no{border-color:rgba(184,80,66,.25);background:rgba(184,80,66,.05)}
+.compare h3{font-size:1rem;margin-bottom:.6rem}
+.compare ul{margin-left:1.1rem;color:var(--mu);font-size:.94rem}
+.compare li{margin-bottom:.35rem}
+.filter-bar{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:1.25rem}
+.filter-bar button{font:inherit;font-size:.85rem;font-weight:600;padding:.45rem .9rem;border-radius:999px;border:1px solid var(--ln);background:var(--card);cursor:pointer;color:var(--mu)}
+.filter-bar button.on{background:var(--t);color:#fff;border-color:var(--t)}
+.entri-grid{display:grid;gap:1rem}@media(min-width:640px){.entri-grid{grid-template-columns:repeat(2,1fr)}}
+@media(min-width:960px){.entri-grid{grid-template-columns:repeat(3,1fr)}}
+.entri{display:flex;flex-direction:column;background:var(--card);border:1px solid var(--ln);border-radius:var(--r);overflow:hidden}
+.entri-head{padding:1rem 1.1rem .75rem;background:linear-gradient(135deg,rgba(184,80,66,.08),rgba(90,125,97,.08))}
+.entri-head .lok{font-size:.78rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--s)}
+.entri-head h3{font-size:1.15rem;margin:.2rem 0}
+.entri-body{padding:0 1.1rem 1.1rem;flex:1;display:flex;flex-direction:column;gap:.45rem;font-size:.92rem;color:var(--mu)}
+.entri-body dl{display:grid;grid-template-columns:auto 1fr;gap:.15rem .65rem;font-size:.86rem}
+.entri-body dt{font-weight:700;color:var(--ink)}
+.tag{display:inline-block;background:var(--cream);border:1px solid var(--ln);padding:.15rem .5rem;border-radius:6px;font-size:.75rem;font-weight:600;margin-top:.35rem}
+.entri-foot{padding:.75rem 1.1rem;border-top:1px solid var(--ln);font-size:.82rem}
+.persona{display:grid;gap:1rem}@media(min-width:700px){.persona{grid-template-columns:repeat(2,1fr)}}
+.money{background:var(--ink);color:#e8e4de;border-radius:var(--r);padding:2rem 1.75rem}
+.money h2{color:#fff;margin-bottom:.75rem}
+.money p,.money li{color:#c9c2b8;font-size:.95rem}
+.money ul{margin:1rem 0 0 1.1rem}
+.money .note{margin-top:1rem;padding-top:1rem;border-top:1px solid #3d3832;font-size:.85rem;color:#9a938a}
+.faq details{border:1px solid var(--ln);border-radius:10px;padding:.85rem 1rem;margin-bottom:.55rem;background:var(--card)}
+.faq summary{font-weight:700;cursor:pointer;list-style:none}
+.faq summary::-webkit-details-marker{display:none}
+.faq p{margin-top:.65rem;color:var(--mu);font-size:.94rem}
+.cta-box{text-align:center;padding:2.5rem 1.5rem;background:linear-gradient(160deg,var(--t),var(--td));border-radius:var(--r);color:#fff}
+.cta-box h2{color:#fff;margin-bottom:.5rem}
+.cta-box p{opacity:.92;margin-bottom:1.25rem;max-width:32rem;margin-left:auto;margin-right:auto}
+.cta-box .btn-g{border-color:rgba(255,255,255,.5);color:#fff}
+form.join{display:flex;flex-wrap:wrap;gap:.5rem;justify-content:center;margin-top:1rem}
+form.join input{flex:1 1 200px;max-width:280px;padding:.65rem 1rem;border-radius:999px;border:none;font:inherit}
+form.join input.invalid{outline:2px solid #ffe082;background:#fff8e1}
+.join-msg{margin-top:.85rem;padding:.65rem 1rem;border-radius:10px;font-size:.9rem;max-width:28rem;margin-left:auto;margin-right:auto;display:none;text-align:left}
+.join-msg.ok{display:block;background:rgba(255,255,255,.2);color:#fff}
+.join-msg.err{display:block;background:rgba(0,0,0,.25);color:#fff}
+footer{padding:2rem 0 2.5rem;border-top:1px solid var(--ln);font-size:.88rem;color:var(--mu);text-align:center}
+.hidden{display:none!important}
+</style>
+</head>
+<body>
+<header class="site"><div class="wrap nav-inner">
+<a class="logo" href="#"><em>Ngiler</em> Nusantara</a>
+<nav><ul>
+<li><a href="#tentang">Tentang</a></li>
+<li><a href="#beda">Kenapa beda</a></li>
+<li><a href="#cara">Cara kerja</a></li>
+<li><a href="#contoh">Contoh arsip</a></li>
+<li><a href="#untuk-siapa">Untuk siapa</a></li>
+<li><a href="/penjual.html">Daftar warung</a></li>
+<li><a href="/penjual-daftar.html">Daftar akun</a></li>
+<li><a href="#rencana">Rencana ke depan</a></li>
+<li><a href="#faq">FAQ</a></li>
+</ul></nav>
+<a class="btn btn-p" href="#daftar">Gabung daftar tunggu</a>
+<a class="btn btn-g" href="/penjual-daftar.html">Daftar warung</a>
+<a class="btn btn-g" href="/penjual-masuk.html">Masuk pemilik</a>
+</div></header>
+
+<main>
+<section class="hero" id="atas"><div class="wrap hero-grid">
+<div>
+<p class="kicker">Peta makanan pinggiran</p>
+<h1>Temukan warung dan jajanan yang jarang orang tahu</h1>
+<p class="lead"><strong>Ngiler Nusantara</strong> mengumpulkan keterangan warung kecil, jajanan pasar, dan makanan khas daerah yang biasanya hanya diketahui orang sekitar: harga, jam buka, tempatnya, dan cerita pemiliknya. Semua ditulis dengan bahasa sehari-hari supaya mudah dipahami.</p>
+<div class="pill-row">
+<span class="pill">Daftar per kota</span>
+<span class="pill">Harga &amp; jam buka jelas</span>
+<span class="pill">Bisa chat WhatsApp</span>
+<span class="pill">Gratis dilihat</span>
+</div>
+<div class="hero-cta">
+<a class="btn btn-p" href="/penjual.html">Lihat daftar warung</a>
+<a class="btn btn-g" href="/penjual-daftar.html">Saya punya warung</a>
+</div>
+</div>
+<div class="hero-card">
+<h3>Di halaman warung ada apa saja?</h3>
+<p style="font-size:.93rem;color:var(--mu)">Semua keterangan ditulis sederhana supaya langsung paham tanpa perlu bertanya dulu.</p>
+<ul style="margin:.75rem 0 0 1rem;font-size:.9rem;color:var(--mu)">
+<li>Nama warung dan nama makanannya</li>
+<li>Tempat dan jam buka</li>
+<li>Kisaran harga dan cara bayar</li>
+<li>Bahan utama dan catatan alergi</li>
+<li>Cerita singkat dari pemilik</li>
+</ul>
+<div class="stats">
+<div class="stat"><strong>Gratis</strong><span>untuk dilihat siapa saja</span></div>
+<div class="stat"><strong>Gratis</strong><span>untuk warung yang mau didaftarkan</span></div>
+</div>
+</div>
+</div></section>
+
+<section id="tentang"><div class="wrap">
+<div class="sec-head"><p class="kicker">Tentang</p><h2>Apa itu Ngiler Nusantara?</h2>
+<p>Banyak makanan enak ada di pinggir jalan, pasar, atau kampung, tetapi tidak pernah muncul saat orang mencari di internet. Situs ini mencatatnya supaya tidak hilang dan lebih mudah ditemukan.</p></div>
+<div class="grid-3">
+<div class="card"><div class="ico">📍</div><h3>Dibagi per kota</h3><p>Anda bisa memilih kota, kecamatan, pasar, atau kampus. Setiap daerah punya keterangan sendiri: makanan khasnya, jam ramai, dan cara sopan membeli.</p></div>
+<div class="card"><div class="ico">📖</div><h3>Mencatat, bukan menilai</h3><p>Tujuan kami mencatat dan menjelaskan, bukan memberi bintang. Pendapat pengunjung boleh ada, tetapi datanya tetap netral dan bisa dipakai siapa saja.</p></div>
+<div class="card"><div class="ico">🤝</div><h3>Pemilik warung dilibatkan</h3><p>Setiap keterangan disetujui penjualnya. Mereka bisa memperbaiki harga dan jam sendiri, tanpa biaya pendaftaran.</p></div>
+</div>
+</div></section>
+
+<section class="alt" id="beda"><div class="wrap">
+<div class="sec-head"><p class="kicker">Perbedaan</p><h2>Bedanya dengan blog resep atau aplikasi pesan antar</h2>
+<p>Situs ini melengkapi yang sudah ada, bukan menggantikan. Bedanya ada pada <strong>siapa yang dicatat</strong> dan <strong>bagaimana keterangannya disusun</strong>.</p></div>
+<div class="compare">
+<div class="card yes"><h3>✓ Cocok dicatat di sini</h3><ul>
+<li>Wedang uwuh di sudut Pasar Beringharjo yang hanya buka sore</li>
+<li>Warung nasi kucing dekat kampus yang tidak punya nama di peta</li>
+<li>Kue yang hanya dijual menjelang acara adat tertentu</li>
+<li>Jajanan dengan nama daerah yang belum ada di internet</li>
+</ul></div>
+<div class="card no"><h3>✗ Bukan untuk ini</h3><ul>
+<li>Resep masakan rumahan tanpa keterangan penjualnya</li>
+<li>Restoran besar yang sudah punya halaman resmi sendiri</li>
+<li>Daftar "10 makanan terenak" tanpa alamat dan jam buka</li>
+<li>Tulisan yang tidak pernah dicek ke lokasi langsung</li>
+</ul></div>
+</div>
+</div></section>
+
+<section id="cara"><div class="wrap">
+<div class="sec-head"><p class="kicker">Langkah memakai situs</p><h2>Cara memakai situs ini — 4 langkah</h2>
+<p>Dibuat sederhana supaya siapa saja bisa langsung paham, tanpa perlu pengalaman.</p></div>
+<div class="steps" style="max-width:42rem">
+<div class="step"><div><h3>Cari makanan berdasarkan kota</h3><p class="lead" style="margin:0;font-size:.95rem">Buka halaman penjual, pilih kota Anda di menu filter. Semua warung dan jajanan di kota itu akan muncul.</p></div></div>
+<div class="step"><div><h3>Baca keterangan warungnya</h3><p class="lead" style="margin:0;font-size:.95rem">Setiap warung punya halaman berisi: nama makanan, harga, jam buka, tempat berjualan, dan cerita singkat dari pemiliknya.</p></div></div>
+<div class="step"><div><h3>Hubungi penjual lewat WhatsApp</h3><p class="lead" style="margin:0;font-size:.95rem">Tekan tombol WhatsApp untuk tanya stok, minta dipesankan lebih dulu, atau tanya apakah hari ini buka.</p></div></div>
+<div class="step"><div><h3>Beri tahu kalau ada yang berubah</h3><p class="lead" style="margin:0;font-size:.95rem">Harga naik atau warung pindah tempat? Kabari kami lewat halaman admin supaya keterangannya diperbaiki.</p></div></div>
+</div>
+</div></section>
+
+<section class="alt" id="struktur"><div class="wrap">
+<div class="sec-head"><p class="kicker">Isi keterangan</p><h2>Keterangan apa saja yang ada di setiap warung</h2>
+<p>Semuanya ditulis dengan bahasa sehari-hari supaya mudah dipahami.</p></div>
+<div class="grid-3" style="grid-template-columns:repeat(auto-fit,minmax(240px,1fr))">
+<div class="card"><h3>Nama &amp; jenis</h3><p>Nama warung, nama makanan, dan jenisnya: makanan berat, camilan, atau minuman.</p></div>
+<div class="card"><h3>Tempat &amp; jam buka</h3><p>Alamat singkat, patokan yang mudah dicari, dan jam buka. Termasuk kalau hanya buka di hari tertentu.</p></div>
+<div class="card"><h3>Harga</h3><p>Kisaran harga per porsi, ukuran porsi, dan cara bayar: tunai atau bisa scan QRIS.</p></div>
+<div class="card"><h3>Bahan &amp; catatan makan</h3><p>Bahan utama, ada Tidak mengandung daging atau tidak, dan peringatan seperti mengandung kacang.</p></div>
+<div class="card"><h3>Kebiasaan setempat</h3><p>Kapan biasanya orang membeli, kaitan dengan acara adat, dan kebiasaan seperti antre atau membawa wadah sendiri.</p></div>
+<div class="card"><h3>Cerita &amp; kontak</h3><p>Cerita singkat dari pemilik, foto, dan nomor WhatsApp untuk menghubungi penjual.</p></div>
+</div>
+</div></section>
+
+<section id="contoh"><div class="wrap">
+<div class="sec-head"><p class="kicker">Contoh tampilan</p><h2>Contoh keterangan warung</h2>
+<p>Di bawah ini tiga contoh tampilan warung seperti yang akan dilihat pengunjung. Tekan tombol kota untuk mencoba menyaring.</p></div>
+<div class="filter-bar" id="filters">
+<button type="button" class="on" data-f="all">Semua</button>
+<button type="button" data-f="yogyakarta">Yogyakarta</button>
+<button type="button" data-f="makassar">Makassar</button>
+<button type="button" data-f="manado">Manado</button>
+<button type="button" data-f="minuman">Minuman</button>
+</div>
+<div class="entri-grid" id="entri">
+<article class="entri" data-tags="yogyakarta minuman">
+<div class="entri-head"><p class="lok">Pasemikan, Yogyakarta</p><h3>Wedang Komplit Bu Sri</h3></div>
+<div class="entri-body">
+<p>Wedang campuran rempah khas gerobak di utara Pasar Beringharjo; tidak punya ruko, hanya tenda biru.</p>
+<dl><dt>Jam</dt><dd>Setiap hari 15.30–19.00, habis kalau periuk kosong</dd>
+<dt>Harga</dt><dd>Rp 5.000–8.000 / gelas (2026)</dd>
+<dt>Bayar</dt><dd>Tunai; QRIS Jumat–Minggu</dd>
+<dt>Kebiasaan</dt><dd>Dicari pengendara motor saat pulang kerja; hangat, tidak terlalu manis</dd></dl>
+<span class="tag">Sudah dicek ke lokasi</span></div>
+<div class="entri-foot">Kata pemilik: &ldquo;Resep turun dari ibu, jahe dari Temanggung.&rdquo;</div>
+</article>
+<article class="entri" data-tags="makassar">
+<div class="entri-head"><p class="lok">Antasari, Makassar</p><h3>Jalangkote Mang Ade</h3></div>
+<div class="entri-body">
+<p>Jalangkote goreng isi kentang dan ikan hanya di gerobak dekat halte bus, tanpa nama di peta.</p>
+<dl><dt>Jam</dt><dd>Senin–Sabtu 06.00–09.30</dd>
+<dt>Harga</dt><dd>Rp 3.000 / buah</dd>
+<dt>Hari buka</dt><dd>Tetap; libur hanya saat keluarga berduka</dd>
+<dt>Catatan</dt><dd>Antrean 5–15 menit di pagi kerja</dd></dl>
+<span class="tag">Bisa pesan lebih dulu sejak pukul 06.00 lewat WhatsApp</span></div>
+<div class="entri-foot">Foto: diperbolehkan gerobak, hindari wajah pembeli lain.</div>
+</article>
+<article class="entri" data-tags="manado minuman">
+<div class="entri-head"><p class="lok">Tuminting, Manado</p><h3>Saguer Dingin Pak Leon</h3></div>
+<div class="entri-body">
+<p>Minuman hasil perasan aren dingin, dijual dari teras rumah; tidak untuk dibawa dalam mobil tanpa tutup rapat.</p>
+<dl><dt>Jam</dt><dd>Minggu &amp; hari libur 08.00–12.00</dd>
+<dt>Harga</dt><dd>Rp 10.000 / botol 600 ml</dd>
+<dt>Catatan</dt><dd>Mengandung alkohol alami ringan; tidak untuk anak-anak</dd></dl>
+<span class="tag">Biasa dibeli keluarga pada Minggu pagi</span></div>
+<div class="entri-foot">Biasanya dibeli sebelum makan siang besar bersama keluarga.</div>
+</article>
+</div>
+<p style="margin-top:1.25rem;font-size:.92rem;color:var(--mu)">Ini contoh tampilan. Keterangan warung yang sebenarnya ada di halaman <a href="/penjual.html">Daftar warung</a>.</p>
+</div></section>
+
+<section class="alt" id="untuk-siapa"><div class="wrap">
+<div class="sec-head"><p class="kicker">Untuk siapa</p><h2>Siapa yang bisa memakai situs ini</h2></div>
+<div class="persona">
+<div class="card"><h3>Pencari makanan enak</h3><p>Menemukan warung yang belum banyak orang tahu. Tidak perlu bertanya-tanya lagi soal jam buka dan harga.</p></div>
+<div class="card"><h3>Pembuat konten makanan</h3><p>Mencari ide tempat makan yang belum dipakai banyak orang. Foto dan cerita boleh dipakai dengan izin.</p></div>
+<div class="card"><h3>Pemilik warung</h3><p>Bisa mendaftarkan usaha secara gratis, mengubah keterangan, dan tidak perlu ikut permainan rating.</p></div>
+<div class="card"><h3>Peneliti &amp; pengamat kuliner</h3><p>Melihat makanan apa yang sedang populer di suatu daerah, tanpa data pribadi siapa pun.</p></div>
+</div>
+</div></section>
+
+<section id="rencana"><div class="wrap">
+<div class="money">
+<p class="kicker" style="color:var(--gold)">Ke depan</p>
+<h2>Apa yang gratis sekarang, dan apa yang menyusul</h2>
+<p><strong>Gratis sekarang:</strong> melihat daftar warung, menghubungi lewat WhatsApp, mendaftar akun pemilik warung, dan mengubah profil warung. Setelah admin menyetujui, profil tampil di halaman publik.</p>
+<p><strong>Belum dibuka:</strong> paket berlangganan berbayar, pembayaran QRIS di dalam situs, dan fitur tambahan seperti peta tanpa internet. Itu baru diaktifkan setelah situs naik ke internet dan pembayaran benar-benar diuji.</p>
+<p class="note">Rencana pemasukan ke depan bisa berupa langganan opsional atau layanan untuk pembuat konten — tanpa menjual data pribadi penjual. Detail akan diumumkan sebelum ada tagihan.</p>
+<p style="margin-top:.75rem;font-size:.92rem"><a href="/berlangganan.html">Status paket berlangganan</a> · <a href="/cara-online.html">Cara buka dari internet</a></p>
+</div>
+</div></section>
+
+<section id="faq"><div class="wrap">
+<div class="sec-head"><p class="kicker">Pertanyaan umum</p><h2>Pertanyaan yang sering ditanyakan</h2></div>
+<div class="faq">
+<details><summary>Apakah melihat situs ini bayar?</summary><p>Tidak. Saat ini semuanya gratis. Paket berbayar belum dibuka dan akan diumumkan terlebih dahulu jika sudah siap.</p></details>
+<details><summary>Bagaimana pemilik warung mendaftar?</summary><p>Buka halaman Daftar akun, isi email dan kata sandi, lalu lengkapi data warung. Setelah admin menyetujui, warung tampil di daftar publik. Ubah profil lewat halaman Masuk pemilik.</p></details>
+<details><summary>Bagaimana kalau keterangan warungnya sudah tidak benar?</summary><p>Kabari kami (harga naik, warung pindah, sudah tutup). Keterangan akan diperbarui setelah dicek. Data lama tidak langsung dihapus, hanya ditandai sedang dicek.</p></details>
+<details><summary>Apakah pemilik warung harus punya ponsel pintar?</summary><p>Tidak wajib. Relawan di daerah bisa membantu mendaftarkan dengan izin pemilik warung.</p></details>
+<details><summary>Apakah ini pengganti Google Maps?</summary><p>Bukan. Google Maps menunjukkan tempat di peta. Situs ini melengkapi dengan hal yang jarang ada di peta: jam buka yang berubah-ubah, nama makanan daerah, dan cerita pemiliknya.</p></details>
+<details><summary>Bagaimana dengan minuman beralkohol atau isi yang tidak untuk anak?</summary><p>Warung seperti itu diberi tanda peringatan di bagian atas keterangan. Fotonya hanya menampilkan produk, tidak mendorong minum berlebihan.</p></details>
+</div>
+</div></section>
+
+<section id="daftar"><div class="wrap">
+<div class="cta-box">
+<h2>Ingin kami kabari saat kota Anda sudah dibuka?</h2>
+<p>Tinggalkan email dan nama kota. Kami kabari kalau arsip warung di kota itu sudah siap. Gratis, tanpa tagihan.</p>
+<form class="join" id="form-daftar" action="#" novalidate>
+<input type="email" id="waitlist-email" required placeholder="Email Anda (contoh: nama@gmail.com)" aria-label="Email" autocomplete="email" />
+<input type="text" id="waitlist-kota" placeholder="Kota Anda (contoh: Solo)" aria-label="Kota" autocomplete="address-level2" />
+<button type="submit" class="btn btn-p">Kabari saya</button>
+</form>
+<div id="join-feedback" class="join-msg" role="status" aria-live="polite"></div>
+<p style="margin-top:1rem;font-size:.85rem;opacity:.85">Tidak ada spam. Paling banyak satu email sebulan.</p>
+</div>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+<p><strong>Ngiler Nusantara</strong> — konsep arsip kuliner pinggiran Nusantara · halaman demonstrasi untuk Putra Ananda</p>
+<p style="margin-top:.5rem"><a href="/privasi.html">Privasi</a> · <a href="/ketentuan.html">Ketentuan</a> · © 2026 Ngiler Nusantara</p>
+</div></footer>
+
+<script>
+(function(){
+  var btns = document.querySelectorAll('#filters button');
+  var items = document.querySelectorAll('#entri .entri');
+  btns.forEach(function(b){
+    b.addEventListener('click', function(){
+      btns.forEach(function(x){x.classList.remove('on');});
+      b.classList.add('on');
+      var f = b.getAttribute('data-f');
+      items.forEach(function(el){
+        if (f === 'all') { el.classList.remove('hidden'); return; }
+        var tags = (el.getAttribute('data-tags') || '').split(/\s+/);
+        el.classList.toggle('hidden', tags.indexOf(f) === -1);
+      });
+    });
+  });
+})();
+(function(){
+  fetch('/api/track',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({path:'/'})}).catch(function(){});
+  var form = document.getElementById('form-daftar');
+  if (!form) return;
+  var emailEl = document.getElementById('waitlist-email');
+  var kotaEl = document.getElementById('waitlist-kota');
+  var msgEl = document.getElementById('join-feedback');
+  function showMsg(text, ok) {
+    msgEl.textContent = text;
+    msgEl.className = 'join-msg ' + (ok ? 'ok' : 'err');
+  }
+  function validEmail(v) {
+    return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v);
+  }
+  emailEl.addEventListener('input', function(){ emailEl.classList.remove('invalid'); });
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    var email = (emailEl.value || '').trim();
+    var kota = (kotaEl.value || '').trim() || 'Tidak diisi';
+    if (!email) { showMsg('Isi email dulu, ya.', false); emailEl.classList.add('invalid'); emailEl.focus(); return; }
+    if (!validEmail(email)) { showMsg('Format email belum lengkap (contoh: nama@gmail.com).', false); emailEl.classList.add('invalid'); emailEl.focus(); return; }
+    fetch('/api/waitlist',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email:email,kota:kota})})
+    .then(function(r){return r.json().then(function(j){return {ok:r.ok,j:j};});})
+    .then(function(x){
+      if (!x.ok) { showMsg(x.j.error||'Gagal menyimpan', false); return; }
+      showMsg(x.j.message || ('Berhasil! ' + email + ' untuk ' + kota), true);
+      emailEl.value = ''; kotaEl.value = ''; emailEl.classList.remove('invalid');
+    }).catch(function(){ showMsg('Jalankan dulu server: buka folder ngiler-nusantara, npm start, lalu buka http://localhost:3847', false); });
+  });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Jelajahi Penjual — Ngiler Nusantara</title>
+<style>
+:root{color-scheme:light;--t:#b85042;--td:#8f3d32;--ink:#1a1714;--bg:#faf8f4;--card:#fff;--ln:#e6dfd4}
+*{box-sizing:border-box}
+body{font-family:Karla,system-ui,sans-serif;background:var(--bg);color:var(--ink);margin:0;line-height:1.55}
+.wrap{max-width:960px;margin:0 auto;padding:1.25rem}
+h1{font-family:Fraunces,Georgia,serif;color:var(--t);font-size:1.85rem;margin:.25rem 0}
+.top{display:flex;flex-wrap:wrap;gap:.75rem;align-items:center;justify-content:space-between;margin-bottom:1rem}
+.filter{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center}
+input,select,button{font:inherit;padding:.55rem .85rem;border-radius:10px;border:1px solid var(--ln)}
+button.btn{background:var(--t);color:#fff;border:none;cursor:pointer;font-weight:600}
+button.btn-o{background:#fff;color:var(--t);border:1px solid var(--t)}
+.grid{display:grid;gap:1rem;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));margin-top:1rem}
+.card{background:var(--card);border:1px solid var(--ln);border-radius:14px;padding:1.1rem;box-shadow:0 8px 24px rgba(26,23,20,.06)}
+.card h2{font-family:Fraunces,Georgia,serif;font-size:1.15rem;margin:0 0 .35rem;color:var(--td)}
+.meta{font-size:.88rem;color:#5c554c;margin:.25rem 0}
+.card p{font-size:.92rem;margin:.5rem 0}
+.wa{display:inline-block;margin-top:.6rem;padding:.45rem .9rem;border-radius:999px;background:#25D366;color:#fff;text-decoration:none;font-weight:600;font-size:.88rem}
+.empty{padding:2rem;text-align:center;color:#666;background:#fff;border-radius:14px;border:1px dashed var(--ln)}
+a{color:var(--t)}
+</style>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600;700&family=Karla:wght@400;600&display=swap" rel="stylesheet"/>
+</head>
+<body>
+<div class="wrap">
+<p><a href="/">← Beranda</a> · <a href="/penjual-daftar.html">Daftarkan warung Anda</a> · <a href="/penjual-masuk.html">Masuk pemilik</a></p>
+<div class="top">
+<div>
+<h1>Daftar warung &amp; jajanan</h1>
+<p style="margin:0;max-width:36rem">Warung dan usaha makanan kecil yang sudah terdaftar. Tekan tombol WhatsApp untuk bertanya atau memesan.</p>
+</div>
+<div class="filter">
+<label for="kota">Kota</label>
+<select id="kota"><option value="">Semua kota</option></select>
+<button type="button" class="btn-o" id="refresh">Muat ulang</button>
+</div>
+</div>
+<p id="count" style="font-size:.9rem;color:#555"></p>
+<div class="grid" id="list"></div>
+<p style="margin-top:2rem;font-size:.9rem">Punya warung? <a href="/penjual-daftar.html">Daftarkan gratis</a> — akan tampil di halaman ini setelah diperiksa.</p>
+</div>
+<script>
+function waLink(num){var n=String(num||'').replace(/\D/g,'');return 'https://wa.me/'+n;}
+function esc(s){var d=document.createElement('div');d.textContent=s||'';return d.innerHTML;}
+function render(list){
+  var el=document.getElementById('list');
+  document.getElementById('count').textContent=list.length?list.length+' usaha ditampilkan':'Belum ada warung di kota ini. Coba pilih kota lain.';
+  if(!list.length){el.innerHTML='<div class="empty">Belum ada warung terdaftar. <a href="/penjual-daftar.html">Daftarkan warung Anda</a> · <a href="/penjual-masuk.html">Masuk pemilik</a></div>';return;}
+  el.innerHTML=list.map(function(s){
+    return '<article class="card"><h2>'+esc(s.nama_usaha)+'</h2><p class="meta">'+esc(s.kota)+' · '+esc(s.jenis_menu)+'</p><p class="meta">'+esc(s.jam_jual)+' · '+esc(s.harga_kisaran)+'</p><p class="meta">📍 '+esc(s.lokasi)+'</p>'+(s.deskripsi?'<p>'+esc(s.deskripsi)+'</p>':'')+'<a class="wa" href="'+waLink(s.whatsapp)+'" target="_blank" rel="noopener">Chat WhatsApp</a></article>';
+  }).join('');
+}
+function loadKotas(){
+  fetch('/api/sellers/kota').then(function(r){return r.json();}).then(function(d){
+    var sel=document.getElementById('kota');
+    (d.kotas||[]).forEach(function(k){
+      var o=document.createElement('option');o.value=k.kota.toLowerCase();o.textContent=k.kota+' ('+k.c+')';sel.appendChild(o);
+    });
+  });
+}
+function load(){
+  var kota=document.getElementById('kota').value;
+  var q=kota?'?kota='+encodeURIComponent(kota):'';
+  fetch('/api/sellers'+q).then(function(r){return r.json();}).then(function(d){render(d.sellers||[]);});
+}
+document.getElementById('kota').onchange=load;
+document.getElementById('refresh').onclick=load;
+loadKotas();load();
+fetch('/api/track',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({path:'/penjual.html'})});
+</script>
+</body>
+</html>
