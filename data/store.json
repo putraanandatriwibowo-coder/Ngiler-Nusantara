@@ -1,0 +1,147 @@
+{
+  "waitlist": [
+    {
+      "id": 2,
+      "email": "putraanandatriwibowo@gmail.com",
+      "kota": "Yogyakarta",
+      "created_at": "2026-11-30T12:52:44.452Z"
+    }
+  ],
+  "page_views": [
+    {
+      "id": 1,
+      "path": "/",
+      "created_at": "2026-11-30T12:47:51.060Z"
+    },
+    {
+      "id": 4,
+      "path": "/berlangganan",
+      "created_at": "2026-11-30T12:54:16.868Z"
+    },
+    {
+      "id": 10,
+      "path": "/",
+      "created_at": "2026-12-01T06:40:36.944Z"
+    },
+    {
+      "id": 11,
+      "path": "/penjual.html",
+      "created_at": "2026-12-01T06:40:42.630Z"
+    },
+    {
+      "id": 12,
+      "path": "/penjual-daftar.html",
+      "created_at": "2026-12-01T06:41:51.973Z"
+    },
+    {
+      "id": 13,
+      "path": "/",
+      "created_at": "2026-12-01T07:18:51.231Z"
+    },
+    {
+      "id": 14,
+      "path": "/penjual-daftar.html",
+      "created_at": "2026-12-01T07:19:23.778Z"
+    },
+    {
+      "id": 15,
+      "path": "/",
+      "created_at": "2026-12-01T07:24:52.984Z"
+    },
+    {
+      "id": 19,
+      "path": "/",
+      "created_at": "2026-12-01T08:02:21.728Z"
+    },
+    {
+      "id": 23,
+      "path": "/penjual-masuk.html",
+      "created_at": "2026-12-01T08:03:23.786Z"
+    },
+    {
+      "id": 24,
+      "path": "/",
+      "created_at": "2026-12-01T08:21:21.013Z"
+    }
+  ],
+  "payments": [
+    {
+      "id": 5,
+      "order_id": "NN-1796043263688-vr8wav",
+      "email": "putraanandatriwibowo@gmail.com",
+      "amount": 39000,
+      "status": "demo",
+      "payment_type": "demo_qris",
+      "midtrans_token": null,
+      "created_at": "2026-11-30T12:54:23.688Z",
+      "paid_at": null
+    }
+  ],
+  "events": [
+    {
+      "id": 3,
+      "kind": "waitlist",
+      "detail": "putraanandatriwibowo@gmail.com",
+      "created_at": "2026-11-30T12:52:44.452Z"
+    },
+    {
+      "id": 6,
+      "kind": "payment_demo",
+      "detail": "NN-1796043263688-vr8wav",
+      "created_at": "2026-11-30T12:54:23.689Z"
+    },
+    {
+      "id": 18,
+      "kind": "seller_register",
+      "detail": "Nasi uduk cak min | Yogyakarta",
+      "created_at": "2026-12-01T07:38:33.292Z"
+    },
+    {
+      "id": 20,
+      "kind": "seller_approved",
+      "detail": "Nasi uduk cak min",
+      "created_at": "2026-12-01T08:02:54.746Z"
+    },
+    {
+      "id": 21,
+      "kind": "seller_approved",
+      "detail": "Nasi uduk cak min",
+      "created_at": "2026-12-01T08:02:56.993Z"
+    },
+    {
+      "id": 22,
+      "kind": "seller_approved",
+      "detail": "Nasi uduk cak min",
+      "created_at": "2026-12-01T08:02:57.409Z"
+    }
+  ],
+  "_seq": 24,
+  "sellers": [
+    {
+      "id": 17,
+      "nama_usaha": "Nasi uduk cak min",
+      "nama_pemilik": "cak min",
+      "kota": "Yogyakarta",
+      "jenis_menu": "Nasi uduk",
+      "harga_kisaran": "Rp 15.000",
+      "jam_jual": "16.00-21.00",
+      "lokasi": "Dekat pasar Bringharjo",
+      "deskripsi": "Sangat mewah dan enak dikunjungi",
+      "whatsapp": "081272523446",
+      "email": "putraanandatriwibowo@gmail.com",
+      "status": "approved",
+      "created_at": "2026-12-01T07:38:33.290Z",
+      "approved_at": "2026-12-01T08:02:57.409Z"
+    }
+  ],
+  "accounts": [
+    {
+      "id": 16,
+      "email": "putraanandatriwibowo@gmail.com",
+      "salt": "a735cd955d16455466711c1d3e97a216",
+      "passwordHash": "73079e6b20abc18117a9403af7af4a0fb9b081879337075c18bc594993063916fbd9cdf850ab0b0596b05b36d05dcea6e83c4b8345d8ca8ad505bda9e763ab0d",
+      "sellerId": 17,
+      "created_at": "2026-12-01T07:38:33.289Z"
+    }
+  ]
+}
